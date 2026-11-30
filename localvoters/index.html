@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Voters and Housing Policy: Pilot Results — Gustavo F. Novoa</title>
+  <meta name="description" content="Live pilot results from the Local Voters' Preferences about Housing Policy survey.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .container.wide { max-width: 1140px; }
+    .app-frame { width: 100%; height: 2600px; border: 0; display: block; }
+    .app-note { color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="container wide">
+
+    <header>
+      <a class="site-name" href="../index.html">Gustavo F. Novoa</a>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="../assets/cv.pdf">CV</a>
+        <a class="icon-link" href="https://scholar.google.com/citations?user=Q74TKuIAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 411.12L0 202.667 256 0l256 202.667zM256 465.455l-101.818-82.909v96.485C154.182 488.276 199.757 512 256 512s101.818-23.724 101.818-42.849v-96.485z"/></svg></a>
+      </nav>
+    </header>
+
+    <!-- The results app runs on shinyapps.io and is embedded here.
+         APP_URL below is the only line to change if the app moves. -->
+    <iframe id="lv-app" class="app-frame" title="Local voters survey: live pilot results"
+            src="https://zuul8p-gustavo0novoa.shinyapps.io/localvoters/" loading="lazy"></iframe>
+    <p class="app-note">If the results do not load, <a id="lv-direct" href="https://zuul8p-gustavo0novoa.shinyapps.io/localvoters/">open them in a new tab</a>.</p>
+
+    <footer>
+      &copy; <span id="year"></span> Gustavo F. Novoa
+      <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </footer>
+  </div>
+
+  <script>
+    // Resize the frame to fit the app (the app posts its height).
+    (function () {
+      var frame = document.getElementById('lv-app');
+      var origin = new URL(frame.src).origin;
+      window.addEventListener('message', function (e) {
+        if (e.origin !== origin || !e.data || e.data.type !== 'lv-height') return;
+        var h = parseInt(e.data.height, 10);
+        if (h > 400 && h < 20000) frame.style.height = (h + 20) + 'px';
+      });
+    })();
+  </script>
+</body>
+</html>
